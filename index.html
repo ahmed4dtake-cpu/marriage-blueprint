@@ -1,0 +1,826 @@
+<style>
+#mrb-app {
+  --forest: #243B36;
+  --sage: #A9B9A8;
+  --ivory: #F8F5EF;
+  --beige: #E8DFD1;
+  --gold: #B49361;
+  --charcoal: #303431;
+  --white: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--charcoal);
+  background: var(--ivory);
+  line-height: 1.65;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 12px;
+}
+#mrb-app * { box-sizing: border-box; }
+#mrb-app h1, #mrb-app h2, #mrb-app h3, #mrb-app h4 {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  color: var(--forest);
+  margin-top: 0;
+  line-height: 1.25;
+}
+#mrb-app .mrb-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--white);
+  border: 1px solid var(--beige);
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+#mrb-app .mrb-brand {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--forest);
+}
+#mrb-app .mrb-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#mrb-app .mrb-btn {
+  background: var(--forest);
+  color: var(--ivory);
+  border: 1px solid var(--forest);
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#mrb-app .mrb-btn:hover { opacity: 0.92; }
+#mrb-app .mrb-btn-outline {
+  background: transparent;
+  color: var(--forest);
+  border: 1px solid var(--forest);
+}
+#mrb-app .mrb-btn-gold {
+  background: var(--gold);
+  color: var(--white);
+  border: 1px solid var(--gold);
+}
+#mrb-app .mrb-card {
+  background: var(--white);
+  border: 1px solid var(--beige);
+  border-radius: 10px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+#mrb-app .mrb-hero {
+  background: var(--forest);
+  color: var(--ivory);
+  padding: 32px 26px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+#mrb-app .mrb-hero h1 { color: var(--ivory); font-size: 30px; margin-bottom: 12px; }
+#mrb-app .mrb-hero p { color: var(--beige); max-width: 720px; }
+#mrb-app .mrb-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+#mrb-app .mrb-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+#mrb-app .mrb-phase-badge {
+  display: inline-block;
+  background: var(--sage);
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+#mrb-app .mrb-progress-wrap {
+  background: var(--beige);
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+#mrb-app .mrb-progress-fill {
+  background: var(--gold);
+  height: 100%;
+  width: 0%;
+  transition: width 0.25s ease;
+}
+#mrb-app .mrb-day-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+#mrb-app .mrb-day-item {
+  border: 1px solid var(--beige);
+  background: var(--ivory);
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+#mrb-app .mrb-day-item.is-done {
+  border-color: var(--forest);
+  background: #eef3ed;
+}
+#mrb-app label {
+  display: block;
+  font-weight: 600;
+  margin: 12px 0 6px;
+  color: var(--forest);
+}
+#mrb-app input[type="text"],
+#mrb-app input[type="date"],
+#mrb-app textarea,
+#mrb-app select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #c9beae;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  background: var(--ivory);
+  color: var(--charcoal);
+}
+#mrb-app textarea { min-height: 90px; }
+#mrb-app .mrb-notice {
+  background: var(--beige);
+  border-left: 4px solid var(--gold);
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-top: 14px;
+}
+#mrb-app .mrb-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--forest);
+  color: var(--ivory);
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 9999;
+  display: none;
+}
+@media print {
+  #mrb-app .mrb-header,
+  #mrb-app .mrb-no-print,
+  #mrb-app .mrb-toast { display: none !important; }
+  #mrb-app { background: #fff; padding: 0; max-width: 100%; }
+  #mrb-app .mrb-card { border: 1px solid #ccc; break-inside: avoid; }
+}
+</style>
+
+<div id="mrb-app">
+  <div class="mrb-header">
+    <div class="mrb-brand">The Marriage Reconnection Blueprint</div>
+    <div class="mrb-nav">
+      <button type="button" class="mrb-btn mrb-btn-outline" id="nav-welcome">Welcome</button>
+      <button type="button" class="mrb-btn mrb-btn-outline" id="nav-dashboard">Dashboard</button>
+      <button type="button" class="mrb-btn mrb-btn-outline" id="nav-workbook">21-Day Workbook</button>
+      <button type="button" class="mrb-btn mrb-btn-outline" id="nav-scorecard">Scorecard</button>
+      <button type="button" class="mrb-btn mrb-btn-outline" id="nav-planner">90-Day Plan</button>
+      <button type="button" class="mrb-btn mrb-btn-outline" id="nav-agreement">Agreement</button>
+      <button type="button" class="mrb-btn mrb-btn-outline" id="nav-privacy">Privacy & Access</button>
+    </div>
+  </div>
+
+  <div id="mrb-view"></div>
+  <div class="mrb-toast" id="mrb-toast"></div>
+</div>
+
+<script>
+(function() {
+  var STORAGE_KEY = "mrb_workbook_v1";
+  var DAYS = [
+    [1, "Diagnose", "When Did We Stop Connecting?", "Spot early drift before resentment settles in.", "Connection rarely disappears overnight. Busy schedules, parenting demands, work pressure in Nigeria or abroad, and unspoken assumptions gradually turn partners into roommates."],
+    [2, "Diagnose", "What Is Really Creating the Distance?", "Name the practical and emotional gaps between you.", "Distance often hides behind logistics—bills, extended family expectations, time zones, or screen fatigue—rather than a total lack of love."],
+    [3, "Diagnose", "Understanding Your Role in the Disconnection.", "Own your side of the cycle without self-blame.", "Healthy repair starts when each spouse looks honestly at how they withdraw, over-function, or react under stress."],
+    [4, "Diagnose", "Measuring the State of Your Marriage.", "Establish a clear baseline across five core pillars.", "Before changing habits, measure where communication, emotional availability, affection, companionship, and teamwork stand today."],
+    [5, "Apply", "Learn to Talk Without Attacking.", "Replace blame and defensiveness with clear ownership.", "Sharing what you feel and need using calm, specific language invites partnership instead of triggering a fight."],
+    [6, "Apply", "Learn the Art of Listening.", "Listen to understand your spouse's inner world.", "Active listening means pausing your rebuttal, noticing tone and emotion, and reflecting back what you heard."],
+    [7, "Apply", "Reconnect Through the 15-Minute Conversation.", "Build a daily distraction-free check-in habit.", "Fifteen focused minutes without phones, television, or chores helps couples stay emotionally aligned."],
+    [8, "Apply", "Addressing Unresolved Disappointment.", "Bring quiet hurts into the light for constructive repair.", "Unspoken disappointments harden into distance; naming them early keeps small wounds from becoming walls."],
+    [9, "Apply", "Bring Back the Little Things.", "Restore everyday warmth, appreciation, and thoughtfulness.", "Small gestures—a warm greeting, a helpful favor, a kind text—signal care more reliably than grand promises."],
+    [10, "Apply", "Reintroduce Quality Time.", "Protect unhurried time together intentionally.", "Quality time works best when you protect space from daily errands and stay mentally present with each other."],
+    [11, "Apply", "Restoring Affection Without Pressure.", "Rebuild non-demanding physical closeness and warmth.", "Gentle touch, holding hands, and affectionate warmth thrive when neither partner feels pressured or judged."],
+    [12, "Apply", "Rebuild the Friendship in Your Marriage.", "Share laughter, curiosity, and enjoyment again.", "Friendship gives marriage resilience when life is heavy. Revisit what made you enjoy each other's company."],
+    [13, "Apply", "Become a Team Again.", "Align around shared household, life, and parenting goals.", "When spouses view challenges as 'us against the problem' rather than 'me versus you,' daily friction drops."],
+    [14, "Apply", "Discuss Money Without Damaging the Marriage.", "Talk finances with clarity, transparency, and respect.", "Whether budgeting in Naira (NGN) or USD, money conversations go better when anchored in shared security and honesty."],
+    [15, "Apply", "Set Healthy Boundaries with Extended Family.", "Protect your marriage bond while honoring family ties.", "Loving family does not require surrendering marital privacy or boundaries. Agree together on clear limits."],
+    [16, "Apply", "Learn to Disagree Without Destroying the Connection.", "Navigate conflict with respect and a path to repair.", "Disagreement is normal in marriage; contempt, stonewalling, or low blows are what damage the bond."],
+    [17, "Apply", "Create Your Couple Reconnection Action Plan.", "Turn your top insights into concrete weekly habits.", "Choose two or three high-impact practices you can realistically sustain together over the coming weeks."],
+    [18, "Maintain", "The Weekly Marriage Check-In.", "Set a simple weekly rhythm to catch drift early.", "A brief weekly check-in helps you celebrate wins, clear small tensions, and plan ahead together."],
+    [19, "Maintain", "Recognising the Early Signs of Emotional Withdrawal.", "Spot quiet pulling-back before it becomes a pattern.", "Notice early cues—shorter replies, irritability, silence, or overwork—and reach out gently."],
+    [20, "Maintain", "Build Your 90-Day Marriage Maintenance Plan.", "Structure steady growth across 30, 60, and 90 days.", "Long-term reconnection comes from paced milestones rather than short bursts of motivation."],
+    [21, "Maintain", "Your Marriage Commitment and Future Connection Agreement.", "Put your shared promises and values into words.", "Conclude the 21 days by affirming how you want to show up for each other moving forward."]
+  ];
+
+  var PILLARS = [
+    "Communication",
+    "Emotional Availability",
+    "Affection and Intimacy",
+    "Companionship",
+    "Teamwork and Conflict Repair"
+  ];
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return {
+      view: "welcome",
+      currentDay: 1,
+      currency: "NGN",
+      unlocked: false,
+      licenseCode: "",
+      completedDays: [],
+      dayNotes: {},
+      scores: {},
+      planner: { d30: "", d60: "", d90: "", reviewDate: "" },
+      agreement: { p1: "", p2: "", date: "", promise: "", checks: [] },
+      recentActivity: []
+    };
+  }
+
+  var state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function showToast(msg) {
+    var el = document.getElementById("mrb-toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(function() { el.style.display = "none"; }, 2600);
+  }
+
+  function logActivity(text) {
+    state.recentActivity.unshift({ text: text, time: new Date().toLocaleDateString() });
+    if (state.recentActivity.length > 8) state.recentActivity.pop();
+  }
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function(k) {
+        if (k === "className") node.className = attrs[k];
+        else if (k === "textContent") node.textContent = attrs[k];
+        else if (k.indexOf("on") === 0) node.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
+        else node.setAttribute(k, attrs[k]);
+      });
+    }
+    if (Array.isArray(children)) {
+      children.forEach(function(c) {
+        if (c !== null && c !== undefined) {
+          node.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+        }
+      });
+    }
+    return node;
+  }
+
+  function getProgressPct() {
+    return Math.round((state.completedDays.length / DAYS.length) * 100);
+  }
+
+  function getCurrentPhase(dayNum) {
+    if (dayNum <= 4) return "Phase 1: Diagnose (Days 1-4)";
+    if (dayNum <= 17) return "Phase 2: Apply (Days 5-17)";
+    return "Phase 3: Maintain (Days 18-21)";
+  }
+
+  function renderWelcome() {
+    var priceLabel = state.currency === "USD" ? "$9.97 USD (International / Diaspora)" : "₦9,800 NGN (Nigeria)";
+    var hero = el("div", { className: "mrb-hero" }, [
+      el("div", { className: "mrb-phase-badge", textContent: "21-Day Guided Relationship Workbook" }),
+      el("h1", { textContent: "A Healthier, Stronger and More Connected Marriage Starts With Intentional Steps." }),
+      el("p", { textContent: "A calm, structured 21-day guided workbook created for married couples in Nigeria and across the diaspora to rebuild emotional connection, communicate openly, restore companionship, and strengthen your bond." }),
+      el("div", { style: "margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;" }, [
+        el("button", {
+          type: "button",
+          className: "mrb-btn mrb-btn-gold",
+          textContent: "Begin Your Journey",
+          onClick: function() { state.view = "dashboard"; saveState(); render(); }
+        }),
+        el("button", {
+          type: "button",
+          className: "mrb-btn mrb-btn-outline",
+          style: "color:#F8F5EF;border-color:#A9B9A8;",
+          textContent: "Pricing: " + priceLabel + " (Click to Switch)",
+          onClick: function() {
+            state.currency = state.currency === "NGN" ? "USD" : "NGN";
+            saveState();
+            render();
+          }
+        })
+      ])
+    ]);
+
+    var phases = el("div", { className: "mrb-grid-3" }, [
+      el("div", { className: "mrb-card" }, [
+        el("div", { className: "mrb-phase-badge", textContent: "Days 1-4" }),
+        el("h3", { textContent: "1. Diagnose" }),
+        el("p", { textContent: "Identify where emotional distance began, examine what drives disconnection, own your role honestly, and establish a clear marital baseline." })
+      ]),
+      el("div", { className: "mrb-card" }, [
+        el("div", { className: "mrb-phase-badge", textContent: "Days 5-17" }),
+        el("h3", { textContent: "2. Apply" }),
+        el("p", { textContent: "Practice calm communication, active listening, 15-minute check-ins, affection, friendship, teamwork, money alignment, family boundaries, and healthy conflict." })
+      ]),
+      el("div", { className: "mrb-card" }, [
+        el("div", { className: "mrb-phase-badge", textContent: "Days 18-21" }),
+        el("h3", { textContent: "3. Maintain" }),
+        el("p", { textContent: "Build a lasting weekly check-in, spot early signs of withdrawal, complete your 90-Day Maintenance Plan, and sign your Future Connection Agreement." })
+      ])
+    ]);
+
+    var benefits = el("div", { className: "mrb-card" }, [
+      el("h2", { textContent: "What This Guided Workbook Helps You Build" }),
+      el("p", { textContent: "Private reflection prompts, practical couple exercises, a 5-pillar Connection Scorecard, a 90-Day Maintenance Planner, a Future Connection Agreement, and print-friendly pages for writing on paper or saving locally." }),
+      el("div", { className: "mrb-notice" }, [
+        el("strong", { textContent: "Support & Safety Note: " }),
+        "This workbook is an educational and self-reflection resource for couples. It is not medical, psychiatric, or clinical therapy. If you experience abuse, coercion, severe distress, or safety concerns, please seek qualified local professional or crisis support."
+      ])
+    ]);
+
+    return el("div", null, [hero, phases, benefits]);
+  }
+
+  function renderDashboard() {
+    var pct = getProgressPct();
+    var topCard = el("div", { className: "mrb-card" }, [
+      el("div", { className: "mrb-phase-badge", textContent: getCurrentPhase(state.currentDay) }),
+      el("h2", { textContent: "Your Marriage Reconnection Dashboard" }),
+      el("p", { textContent: "Current Day: Day " + state.currentDay + " of 21  |  Completed: " + state.completedDays.length + " of 21 days (" + pct + "%)" }),
+      el("div", { className: "mrb-progress-wrap" }, [
+        el("div", { className: "mrb-progress-fill", style: "width:" + pct + "%;" })
+      ]),
+      el("div", { style: "margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;" }, [
+        el("button", {
+          type: "button",
+          className: "mrb-btn",
+          textContent: "Continue My Journey (Day " + state.currentDay + ")",
+          onClick: function() { state.view = "workbook"; saveState(); render(); }
+        }),
+        el("button", {
+          type: "button",
+          className: "mrb-btn mrb-btn-outline",
+          textContent: "Open 90-Day Maintenance Plan",
+          onClick: function() { state.view = "planner"; saveState(); render(); }
+        }),
+        el("button", {
+          type: "button",
+          className: "mrb-btn mrb-btn-outline",
+          textContent: "View Saved Reflections",
+          onClick: function() { state.view = "reflections"; saveState(); render(); }
+        })
+      ])
+    ]);
+
+    var phaseCards = el("div", { className: "mrb-grid-3" }, [
+      el("div", { className: "mrb-card" }, [
+        el("h3", { textContent: "Phase 1: Diagnose (Days 1-4)" }),
+        el("p", { textContent: "Uncover how drift started and measure your starting point." }),
+        el("button", {
+          type: "button",
+          className: "mrb-btn mrb-btn-outline",
+          textContent: "Go to Day 1",
+          onClick: function() { state.currentDay = 1; state.view = "workbook"; saveState(); render(); }
+        })
+      ]),
+      el("div", { className: "mrb-card" }, [
+        el("h3", { textContent: "Phase 2: Apply (Days 5-17)" }),
+        el("p", { textContent: "Build daily habits in communication, affection, money, and teamwork." }),
+        el("button", {
+          type: "button",
+          className: "mrb-btn mrb-btn-outline",
+          textContent: "Go to Day 5",
+          onClick: function() { state.currentDay = 5; state.view = "workbook"; saveState(); render(); }
+        })
+      ]),
+      el("div", { className: "mrb-card" }, [
+        el("h3", { textContent: "Phase 3: Maintain (Days 18-21)" }),
+        el("p", { textContent: "Lock in weekly check-ins, your 90-day plan, and commitment." }),
+        el("button", {
+          type: "button",
+          className: "mrb-btn mrb-btn-outline",
+          textContent: "Go to Day 18",
+          onClick: function() { state.currentDay = 18; state.view = "workbook"; saveState(); render(); }
+        })
+      ])
+    ]);
+
+    var activityItems = state.recentActivity.length
+      ? state.recentActivity.map(function(a) { return el("li", { textContent: a.text + " (" + a.time + ")" }); })
+      : [el("li", { textContent: "No recent activity recorded yet. Start Day 1 or save a reflection." })];
+
+    var activityCard = el("div", { className: "mrb-card" }, [
+      el("h3", { textContent: "Recently Completed & Saved Activities" }),
+      el("ul", null, activityItems)
+    ]);
+
+    return el("div", null, [topCard, phaseCards, activityCard]);
+  }
+
+  function renderWorkbook() {
+    var idx = Math.max(0, Math.min(DAYS.length - 1, state.currentDay - 1));
+    var d = DAYS[idx];
+    var dayNum = d[0], phase = d[1], title = d[2], focus = d[3], chapter = d[4];
+    var isDone = state.completedDays.indexOf(dayNum) !== -1;
+    var saved = state.dayNotes[dayNum] || { reflection: "", exercise: "", notes: "" };
+
+    var reflInput = el("textarea", { value: saved.reflection || "" });
+    reflInput.value = saved.reflection || "";
+    var exInput = el("textarea", { value: saved.exercise || "" });
+    exInput.value = saved.exercise || "";
+    var notesInput = el("textarea", { value: saved.notes || "" });
+    notesInput.value = saved.notes || "";
+
+    var lessonCard = el("div", { className: "mrb-card" }, [
+      el("div", { className: "mrb-phase-badge", textContent: "Phase: " + phase + "  |  Day " + dayNum + " of 21" }),
+      el("h2", { textContent: "Day " + dayNum + ": " + title }),
+      el("p", null, [el("strong", { textContent: "Today's Focus: " }), focus]),
+      el("p", { textContent: chapter }),
+      el("h3", { textContent: "Practical Couple Example" }),
+      el("p", { textContent: "Imagine a couple juggling busy workdays, family messages, and household tasks. Instead of assuming coldness or bottling up frustration, one partner names what they miss calmly and asks for a short, unhurried talk after dinner." }),
+      el("h3", { textContent: "Step-by-Step Exercise" }),
+      el("p", { textContent: "Complete your reflection below at your own pace. You do not have to fill every box to mark the day complete—progress is designed to be gentle and non-blocking." }),
+      el("label", { textContent: "Reflection Question: What stands out to you most about '" + title + "' right now?" }),
+      reflInput,
+      el("label", { textContent: "Step-by-Step Exercise Action: What concrete step will you take today?" }),
+      exInput,
+      el("label", { textContent: "Private Journal / Notes" }),
+      notesInput,
+      el("div", { className: "mrb-no-print", style: "margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;" }, [
+        el("button", {
+          type: "button",
+          className: "mrb-btn",
+          textContent: "Save My Answers",
+          onClick: function() {
+            state.dayNotes[dayNum] = {
+              reflection: reflInput.value,
+              exercise: exInput.value,
+              notes: notesInput.value
+            };
+            logActivity("Saved answers for Day " + dayNum + ": " + title);
+            saveState();
+            showToast("Day " + dayNum + " answers saved.");
+          }
+        }),
+        el("button", {
+          type: "button",
+          className: isDone ? "mrb-btn mrb-btn-outline" : "mrb-btn mrb-btn-gold",
+          textContent: isDone ? "Completed (Click to Unmark)" : "Mark Day Complete",
+          onClick: function() {
+            state.dayNotes[dayNum] = {
+              reflection: reflInput.value,
+              exercise: exInput.value,
+              notes: notesInput.value
+            };
+            var pos = state.completedDays.indexOf(dayNum);
+            if (pos === -1) {
+              state.completedDays.push(dayNum);
+              logActivity("Completed Day " + dayNum + ": " + title);
+              showToast("Day " + dayNum + " marked complete.");
+            } else {
+              state.completedDays.splice(pos, 1);
+              showToast("Day " + dayNum + " unmarked.");
+            }
+            saveState();
+            render();
+          }
+        }),
+        el("button", {
+          type: "button",
+          className: "mrb-btn mrb-btn-outline",
+          textContent: "Print This Day",
+          onClick: function() { window.print(); }
+        })
+      ]),
+      el("div", { className: "mrb-no-print", style: "margin-top:18px;display:flex;justify-content:space-between;gap:10px;" }, [
+        el("button", {
+          type: "button",
+          className: "mrb-btn mrb-btn-outline",
+          textContent: "Previous Day",
+          onClick: function() {
+            if (state.currentDay > 1) { state.currentDay--; saveState(); render(); }
+          }
+        }),
+        el("button", {
+          type: "button",
+          className: "mrb-btn",
+          textContent: "Next Day",
+          onClick: function() {
+            if (state.currentDay < 21) { state.currentDay++; saveState(); render(); }
+          }
+        })
+      ])
+    ]);
+
+    var selectorButtons = DAYS.map(function(item) {
+      var num = item[0];
+      var done = state.completedDays.indexOf(num) !== -1;
+      return el("button", {
+        type: "button",
+        className: "mrb-day-item" + (done ? " is-done" : ""),
+        onClick: function() { state.currentDay = num; saveState(); render(); }
+      }, [
+        el("div", { style: "font-weight:700;color:#243B36;", textContent: "Day " + num + (done ? " (Done)" : "") }),
+        el("div", { style: "font-size:13px;", textContent: item[2] })
+      ]);
+    });
+
+    var allDaysCard = el("div", { className: "mrb-card mrb-no-print" }, [
+      el("h3", { textContent: "All 21 Days (Days 1-21)" }),
+      el("div", { className: "mrb-day-list" }, selectorButtons)
+    ]);
+
+    return el("div", null, [lessonCard, allDaysCard]);
+  }
+
+  function renderScorecard() {
+    var total = 0;
+    var rows = PILLARS.map(function(pillar, pIdx) {
+      var pillarSum = 0;
+      var qBoxes = [];
+      for (var q = 1; q <= 5; q++) {
+        var key = pIdx + "_" + q;
+        var val = typeof state.scores[key] === "number" ? state.scores[key] : 2;
+        pillarSum += val;
+        var sel = el("select", { style: "width:auto;margin-right:8px;" });
+        [0, 1, 2, 3, 4].forEach(function(optVal) {
+          var o = el("option", { value: String(optVal), textContent: optVal + " / 4" });
+          if (optVal === val) o.selected = true;
+          sel.appendChild(o);
+        });
+        (function(k) {
+          sel.addEventListener("change", function() {
+            state.scores[k] = parseInt(sel.value, 10);
+            saveState();
+            render();
+          });
+        })(key);
+        qBoxes.push(el("div", { style: "display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #EFEAE1;" }, [
+          el("span", { style: "font-size:14px;", textContent: pillar + " — Statement " + q }),
+          sel
+        ]));
+      }
+      total += pillarSum;
+      return el("div", { className: "mrb-card" }, [
+        el("h3", { textContent: (pIdx + 1) + ". " + pillar + " — " + pillarSum + " / 20" }),
+        el("div", { className: "mrb-progress-wrap" }, [
+          el("div", { className: "mrb-progress-fill", style: "width:" + Math.round((pillarSum / 20) * 100) + "%;" })
+        ]),
+        el("div", null, qBoxes)
+      ]);
+    });
+
+    var meaning = total >= 80
+      ? "Strong foundation with clear areas to deepen consistency and intimacy."
+      : total >= 50
+        ? "Moderate connection with meaningful room to rebuild communication, warmth, and teamwork."
+        : "Significant disconnection right now—small, steady daily steps and outside support can help.";
+
+    var summaryCard = el("div", { className: "mrb-card" }, [
+      el("h2", { textContent: "Marriage Connection Scorecard" }),
+      el("p", { style: "font-size:20px;font-weight:700;color:#243B36;", textContent: "Overall Score: " + total + " / 100" }),
+      el("p", { textContent: meaning }),
+      el("div", { className: "mrb-no-print", style: "display:flex;gap:10px;flex-wrap:wrap;" }, [
+        el("button", {
+          type: "button",
+          className: "mrb-btn",
+          textContent: "Save Scorecard",
+          onClick: function() { logActivity("Saved Marriage Connection Scorecard (" + total + "/100)"); saveState(); showToast("Scorecard saved."); }
+        }),
+        el("button", {
+          type: "button",
+          className: "mrb-btn mrb-btn-outline",
+          textContent: "Print Scorecard",
+          onClick: function() { window.print(); }
+        })
+      ]),
+      el("div", { className: "mrb-notice" }, [
+        el("strong", { textContent: "Self-Reflection Disclaimer: " }),
+        "This scorecard is a personal reflection tool for couples, not a clinical or psychological diagnosis."
+      ])
+    ]);
+
+    return el("div", null, [summaryCard].concat(rows));
+  }
+
+  function renderPlanner() {
+    var d30 = el("textarea"); d30.value = state.planner.d30 || "";
+    var d60 = el("textarea"); d60.value = state.planner.d60 || "";
+    var d90 = el("textarea"); d90.value = state.planner.d90 || "";
+    var rev = el("input", { type: "date" }); rev.value = state.planner.reviewDate || "";
+
+    return el("div", { className: "mrb-card" }, [
+      el("h2", { textContent: "90-Day Marriage Maintenance Planner" }),
+      el("p", { textContent: "Plan steady relationship care across three 30-day stages." }),
+      el("label", { textContent: "Days 1-30: Consolidate (Stabilize daily check-ins and calm habits)" }),
+      d30,
+      el("label", { textContent: "Days 31-60: Deepen (Strengthen emotional closeness, affection, and teamwork)" }),
+      d60,
+      el("label", { textContent: "Days 61-90: Strengthen (Protect long-term rhythms and shared goals)" }),
+      d90,
+      el("label", { textContent: "Next 90-Day Review Date" }),
+      rev,
+      el("div", { className: "mrb-no-print", style: "margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;" }, [
+        el("button", {
+          type: "button",
+          className: "mrb-btn",
+          textContent: "Save 90-Day Plan",
+          onClick: function() {
+            state.planner = { d30: d30.value, d60: d60.value, d90: d90.value, reviewDate: rev.value };
+            logActivity("Saved 90-Day Marriage Maintenance Plan");
+            saveState();
+            showToast("90-Day Plan saved.");
+          }
+        }),
+        el("button", {
+          type: "button",
+          className: "mrb-btn mrb-btn-outline",
+          textContent: "Print Plan",
+          onClick: function() { window.print(); }
+        })
+      ])
+    ]);
+  }
+
+  function renderAgreement() {
+    var p1 = el("input", { type: "text", placeholder: "Partner 1 Name" }); p1.value = state.agreement.p1 || "";
+    var p2 = el("input", { type: "text", placeholder: "Partner 2 Name" }); p2.value = state.agreement.p2 || "";
+    var dt = el("input", { type: "date" }); dt.value = state.agreement.date || "";
+    var pr = el("textarea", { placeholder: "Write your shared commitment or personal promise..." }); pr.value = state.agreement.promise || "";
+
+    var commitments = [
+      "We will protect a weekly check-in conversation.",
+      "We will speak without contempt or blame during disagreements.",
+      "We will guard our marriage boundaries and emotional closeness."
+    ];
+
+    var checkBoxes = commitments.map(function(cText) {
+      var cb = el("input", { type: "checkbox", style: "width:auto;margin-right:8px;" });
+      cb.checked = (state.agreement.checks || []).indexOf(cText) !== -1;
+      return el("label", { style: "font-weight:400;display:flex;align-items:center;" }, [cb, cText]);
+    });
+
+    return el("div", { className: "mrb-card" }, [
+      el("h2", { textContent: "Future Connection Agreement" }),
+      el("label", { textContent: "Partner 1 Name" }), p1,
+      el("label", { textContent: "Partner 2 Name" }), p2,
+      el("label", { textContent: "Agreement Date" }), dt,
+      el("div", { style: "margin-top:12px;" }, checkBoxes),
+      el("label", { textContent: "Our Personal Promise" }), pr,
+      el("div", { className: "mrb-no-print", style: "margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;" }, [
+        el("button", {
+          type: "button",
+          className: "mrb-btn",
+          textContent: "Save Agreement",
+          onClick: function() {
+            var selected = [];
+            checkBoxes.forEach(function(lbl, i) {
+              var box = lbl.querySelector("input");
+              if (box && box.checked) selected.push(commitments[i]);
+            });
+            state.agreement = { p1: p1.value, p2: p2.value, date: dt.value, promise: pr.value, checks: selected };
+            logActivity("Saved Future Connection Agreement");
+            saveState();
+            showToast("Agreement saved.");
+          }
+        }),
+        el("button", {
+          type: "button",
+          className: "mrb-btn mrb-btn-outline",
+          textContent: "Print / Export Agreement",
+          onClick: function() { window.print(); }
+        })
+      ])
+    ]);
+  }
+
+  function renderReflections() {
+    var items = DAYS.map(function(d) {
+      var n = state.dayNotes[d[0]];
+      if (!n || (!n.reflection && !n.exercise && !n.notes)) return null;
+      return el("div", { className: "mrb-card" }, [
+        el("h3", { textContent: "Day " + d[0] + ": " + d[2] }),
+        n.reflection ? el("p", null, [el("strong", { textContent: "Reflection: " }), n.reflection]) : null,
+        n.exercise ? el("p", null, [el("strong", { textContent: "Exercise: " }), n.exercise]) : null,
+        n.notes ? el("p", null, [el("strong", { textContent: "Notes: " }), n.notes]) : null,
+        el("button", {
+          type: "button",
+          className: "mrb-btn mrb-btn-outline",
+          textContent: "Edit Day " + d[0],
+          onClick: function() { state.currentDay = d[0]; state.view = "workbook"; saveState(); render(); }
+        })
+      ]);
+    }).filter(Boolean);
+
+    return el("div", null, [
+      el("div", { className: "mrb-card" }, [
+        el("h2", { textContent: "Saved Reflections" }),
+        el("p", { textContent: items.length ? "Your saved entries across the 21-day workbook:" : "No reflections saved yet. Open any day in the 21-Day Workbook to begin." })
+      ])
+    ].concat(items));
+  }
+
+  function renderPrivacy() {
+    var codeInput = el("input", { type: "text", placeholder: "Enter verified purchase code" });
+    codeInput.value = state.licenseCode || "";
+
+    return el("div", { className: "mrb-card" }, [
+      el("h2", { textContent: "Privacy, Storage & Access" }),
+      el("p", { textContent: "Your reflections, scorecard values, 90-day plan, and agreement are stored locally in this browser (localStorage) for private use. Local browser storage is convenient for drafts on your device, but it is not encrypted cloud backup—avoid entering sensitive financial passwords or account credentials, and export/print copies you want to keep." }),
+      el("label", { textContent: "Purchase / Access Code (Optional)" }),
+      codeInput,
+      el("div", { style: "margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;" }, [
+        el("button", {
+          type: "button",
+          className: "mrb-btn",
+          textContent: "Save Access Code",
+          onClick: function() {
+            state.licenseCode = codeInput.value.trim();
+            saveState();
+            showToast("Access code updated.");
+          }
+        }),
+        el("button", {
+          type: "button",
+          className: "mrb-btn mrb-btn-outline",
+          textContent: "Delete My Data",
+          onClick: function() {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            state = loadState();
+            render();
+            showToast("All local workbook data deleted.");
+          }
+        })
+      ])
+    ]);
+  }
+
+  function render() {
+    var root = document.getElementById("mrb-view");
+    if (!root) return;
+    root.innerHTML = "";
+    var viewNode;
+    if (state.view === "dashboard") viewNode = renderDashboard();
+    else if (state.view === "workbook") viewNode = renderWorkbook();
+    else if (state.view === "scorecard") viewNode = renderScorecard();
+    else if (state.view === "planner") viewNode = renderPlanner();
+    else if (state.view === "agreement") viewNode = renderAgreement();
+    else if (state.view === "reflections") viewNode = renderReflections();
+    else if (state.view === "privacy") viewNode = renderPrivacy();
+    else viewNode = renderWelcome();
+    root.appendChild(viewNode);
+  }
+
+  var navMap = {
+    "nav-welcome": "welcome",
+    "nav-dashboard": "dashboard",
+    "nav-workbook": "workbook",
+    "nav-scorecard": "scorecard",
+    "nav-planner": "planner",
+    "nav-agreement": "agreement",
+    "nav-privacy": "privacy"
+  };
+
+  Object.keys(navMap).forEach(function(id) {
+    var btn = document.getElementById(id);
+    if (btn) {
+      btn.addEventListener("click", function() {
+        state.view = navMap[id];
+        saveState();
+        render();
+      });
+    }
+  });
+
+  render();
+})();
+</script>
+```[cite: 2]
+
+Would you like a version wrapped as a full standalone `index.html` document (with `<html>`, `<head>`, and `<body>`) for GitHub Pages?
